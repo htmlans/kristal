@@ -1,0 +1,1496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>love is</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const music = document.getElementById("backgroundMusic");
+
+    music.play().catch(() => {
+        document.addEventListener("click", function startMusic() {
+            music.play();
+        }, { once: true });
+    });
+});
+</script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f3ec;
+    overflow: hidden;
+}
+
+/* =========================
+   PAGE 1 - FLOWER COVER
+========================= */
+
+.cover {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #fffdf8, #f1e8dc, #e9ddcd);
+}
+
+.content {
+    position: relative;
+    z-index: 5;
+    padding: 25px;
+}
+
+.small-text {
+    color: #9a8068;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+    opacity: 0;
+    animation: fadeIn 2s forwards 1s;
+}
+
+h1 {
+    color: #594635;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(35px, 7vw, 72px);
+    font-weight: normal;
+    opacity: 0;
+    transform: translateY(25px);
+    animation: reveal 2s forwards 2s;
+}
+
+.subtitle {
+    color: #a18a73;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+    opacity: 0;
+    animation: fadeIn 2s forwards 4s;
+}
+
+/* ENVELOPE */
+
+.envelope-button {
+    margin-top: 40px;
+    padding: 0;
+    width: 85px;
+    height: 65px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 2s forwards 5s;
+    transition: transform .3s;
+}
+
+.envelope-button:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+.envelope {
+    position: relative;
+    width: 65px;
+    height: 45px;
+    margin: auto;
+    background: #cbb79d;
+    border: 1px solid #a88c6d;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px #72583f29;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #dfcfba;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-top: 25px solid #a98b6a;
+    transform-origin: top;
+    transition: transform .5s;
+    z-index: 3;
+}
+
+.envelope-front {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 32px solid transparent;
+    border-right: 32px solid transparent;
+    border-bottom: 27px solid #f0e6d8;
+    z-index: 2;
+}
+
+.envelope-heart {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #89694d;
+    transform: rotate(45deg);
+    left: 25px;
+    top: 19px;
+    z-index: 4;
+}
+
+.envelope-heart::before,
+.envelope-heart::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #89694d;
+    border-radius: 50%;
+}
+
+.envelope-heart::before {
+    left: -6.5px;
+}
+
+.envelope-heart::after {
+    top: -6.5px;
+}
+
+/* FLOWERS */
+
+.flower {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    opacity: var(--opacity);
+    animation: sway var(--speed) ease-in-out infinite;
+    animation-delay: var(--delay);
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    width: 35%;
+    height: 48%;
+    left: 32.5%;
+    top: 2%;
+    background: linear-gradient(145deg, #fffdf8, #ddc9ad);
+    border-radius: 50%;
+    transform-origin: 50% 100%;
+}
+
+.petal:nth-child(1) { transform: rotate(0deg) translateY(-15%); }
+.petal:nth-child(2) { transform: rotate(60deg) translateY(-15%); }
+.petal:nth-child(3) { transform: rotate(120deg) translateY(-15%); }
+.petal:nth-child(4) { transform: rotate(180deg) translateY(-15%); }
+.petal:nth-child(5) { transform: rotate(240deg) translateY(-15%); }
+.petal:nth-child(6) { transform: rotate(300deg) translateY(-15%); }
+
+.center {
+    position: absolute;
+    width: 17%;
+    height: 17%;
+    background: #fffaf3;
+    border: 1px solid #cbb69b;
+    border-radius: 50%;
+    left: 41.5%;
+    top: 41.5%;
+}
+
+/* =========================
+   PAGE 2 - CHRISTMAS
+========================= */
+
+.christmas-page {
+    display: none;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 15%, #fffdf8, transparent 55%),
+        linear-gradient(180deg, #e7dac7, #f4ede3 65%, #fffdf8);
+}
+
+.moon {
+    position: absolute;
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #fffaf0;
+    top: 8%;
+    right: 12%;
+    box-shadow: 0 0 45px rgba(255,250,240,.75);
+}
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #fffaf0;
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255,250,240,.8);
+    animation: twinkle 2s infinite alternate;
+}
+
+.snow {
+    position: absolute;
+    top: -15px;
+    width: 7px;
+    height: 7px;
+    background: #fffdf8;
+    border-radius: 50%;
+    opacity: .8;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+.sleigh {
+    position: absolute;
+    top: 12%;
+    left: -420px;
+    width: 390px;
+    height: 150px;
+    z-index: 3;
+    animation: flyAcross 11s linear infinite;
+}
+
+.sleigh svg {
+    width: 100%;
+    height: 100%;
+}
+
+.santa-container {
+    position: absolute;
+    z-index: 4;
+    top: 13%;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    opacity: 0;
+    animation: santaPop 1.2s forwards 1.2s;
+}
+
+.santa-container svg {
+    width: 145px;
+    height: 135px;
+}
+
+.christmas-card {
+    position: relative;
+    z-index: 5;
+    width: min(620px, 88%);
+    padding: 85px 35px 40px;
+    margin-top: 100px;
+    background: rgba(255,253,248,.94);
+    border: 2px solid #cbb79e;
+    border-radius: 12px;
+    box-shadow: 0 18px 55px rgba(105,78,52,.10);
+    opacity: 0;
+    animation: cardAppear 1.3s forwards 2s;
+}
+
+.christmas-card::before {
+    content: "";
+    position: absolute;
+    inset: 11px;
+    border: 1px solid #e8dccb;
+    border-radius: 7px;
+    pointer-events: none;
+}
+
+.card-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: #72583f;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.card-message {
+    font-size: 14px;
+    line-height: 2.1;
+    color: #89735e;
+}
+
+.card-divider {
+    width: 85px;
+    height: 1px;
+    background: #c7b196;
+    margin: 22px auto;
+}
+
+.signature {
+    color: #72583f;
+    font-family: 'DM Serif Display', serif;
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.signature-heart {
+    color: #9b8064;
+    margin-top: 8px;
+}
+
+.snow-ground {
+    position: absolute;
+    bottom: -80px;
+    left: -5%;
+    width: 110%;
+    height: 170px;
+    background: #fffdf8;
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+}
+
+/* NEXT PAGE BUTTON */
+
+.next-button {
+    position: relative;
+    z-index: 8;
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 27px;
+    border: 1px solid #b9a184;
+    border-radius: 30px;
+    background: #fffaf3;
+    color: #72583f;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.next-button:hover {
+    background: #e8dccb;
+    color: #594635;
+    transform: translateY(-3px);
+}
+
+/* =========================
+   PAGE 3 - LOVE LETTER
+========================= */
+
+.letter-page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 0%, #fffdf8, transparent 58%),
+        linear-gradient(145deg, #f7f3ec, #eee4d6 58%, #fffdf8);
+    padding: 55px 25px 70px;
+    scroll-behavior: smooth;
+}
+
+.letter-heading {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeIn 1.5s forwards;
+}
+
+.letter-heading .eyebrow {
+    color: #a18a73;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+.letter-heading h2 {
+    color: #594635;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 6vw, 55px);
+    font-weight: normal;
+}
+
+.letter-heading p {
+    color: #a18a73;
+    font-size: 12px;
+    margin-top: 12px;
+    letter-spacing: 1px;
+}
+
+/* LETTER LAYOUT */
+
+.letter-layout {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 650px) 190px;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* SIDE GIFS */
+
+.gif-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    position: sticky;
+    top: 80px;
+}
+
+.gif-side img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    border-radius: 12px;
+    border: 4px solid #fffdf8;
+    box-shadow: 0 8px 25px rgba(105,78,52,.13);
+    animation: gifFloat 4s ease-in-out infinite;
+}
+
+.gif-side img:nth-child(2) {
+    animation-delay: 1s;
+    max-width: 145px;
+}
+
+.gif-side.right img:first-child {
+    transform: scaleX(-1);
+    animation-name: gifFloatReverse;
+}
+
+/* THE LETTER */
+
+.letter-card {
+    background: rgba(255,253,248,.96);
+    border: 1px solid #d8c6ad;
+    border-radius: 15px;
+    padding: 55px 48px;
+    box-shadow: 0 18px 50px rgba(105,78,52,.10);
+    position: relative;
+    animation: cardAppear 1.2s ease forwards;
+}
+
+.letter-card::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #eee3d4;
+    border-radius: 9px;
+    pointer-events: none;
+}
+
+.letter-card h3 {
+    color: #72583f;
+    font-family: 'DM Serif Display', serif;
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 28px;
+}
+
+.letter-body {
+    color: #75624f;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 2.15;
+    letter-spacing: .15px;
+    position: relative;
+    z-index: 1;
+}
+
+.letter-body p {
+    margin-bottom: 25px;
+}
+
+.letter-body p:last-child {
+    margin-bottom: 0;
+}
+
+.letter-signoff {
+    text-align: right;
+    margin-top: 35px;
+    color: #72583f;
+    font-family: 'Caveat', cursive;
+    font-size: 29px;
+}
+
+.letter-bottom {
+    text-align: center;
+    margin-top: 35px;
+    color: #a18a73;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.back-button {
+    display: block;
+    margin: 35px auto 0;
+    padding: 10px 24px;
+    border: 1px solid #cbb69b;
+    border-radius: 30px;
+    background: #fffaf3;
+    color: #72583f;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: #e8dccb;
+}
+
+/* =========================
+   PAGE 4 - VIDEO
+========================= */
+
+.video-page {
+    display: none;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 60px 20px;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 50% 0%, #fffdf8, transparent 58%),
+        linear-gradient(145deg, #f7f3ec, #eee4d6, #fffdf8);
+}
+
+.video-heading {
+    color: #594635;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(35px, 6vw, 55px);
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.video-subtitle {
+    color: #a18a73;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 35px;
+}
+
+.video-container {
+    width: min(800px, 95%);
+    padding: 12px;
+    background: #fffdf8;
+    border: 1px solid #d8c6ad;
+    border-radius: 15px;
+    box-shadow: 0 18px 50px rgba(105,78,52,.12);
+}
+
+.video-container video {
+    width: 100%;
+    max-height: 65vh;
+    display: block;
+    border-radius: 8px;
+    background: #e8dccb;
+}
+
+.video-message {
+    color: #89735e;
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    margin-top: 30px;
+}
+
+.video-back {
+    margin-top: 30px;
+    padding: 11px 25px;
+    border: 1px solid #cbb69b;
+    border-radius: 30px;
+    background: #fffaf3;
+    color: #72583f;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    transition: .3s;
+}
+
+.video-back:hover {
+    background: #e8dccb;
+}
+
+/* =========================
+   PAGE 5 - CHRISTMAS GIF
+========================= */
+
+.final-christmas-page {
+    display: none;
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 35px 20px;
+    background:
+        radial-gradient(circle at 50% 25%, rgba(255,255,255,.9), transparent 42%),
+        linear-gradient(145deg, #f8f1e8, #e8d9c8 55%, #fdfaf5);
+}
+
+.final-christmas-page::before,
+.final-christmas-page::after {
+    content: "✦  ❄  ✧  ❄  ✦";
+    position: absolute;
+    color: #b49a7b;
+    font-size: clamp(18px, 3vw, 30px);
+    letter-spacing: 18px;
+    opacity: .65;
+    pointer-events: none;
+}
+
+.final-christmas-page::before {
+    top: 8%;
+    left: 5%;
+}
+
+.final-christmas-page::after {
+    bottom: 8%;
+    right: 5%;
+}
+
+.final-christmas-content {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 94%);
+    padding: clamp(25px, 5vw, 48px);
+    background: rgba(255,253,248,.88);
+    border: 1px solid #d8c6ad;
+    border-radius: 18px;
+    box-shadow: 0 18px 55px rgba(105,78,52,.12);
+    animation: cardAppear 1.2s ease both;
+}
+
+.final-christmas-content::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid #eee3d4;
+    border-radius: 11px;
+    pointer-events: none;
+}
+
+.final-christmas-heading {
+    position: relative;
+    z-index: 1;
+    color: #594635;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.final-christmas-gif {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(420px, 100%);
+    max-height: 48vh;
+    object-fit: contain;
+    margin: 0 auto;
+    border: 7px solid #fffdf8;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(105,78,52,.14);
+}
+
+.final-christmas-caption {
+    position: relative;
+    z-index: 1;
+    margin-top: 22px;
+    color: #9a8068;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(22px, 4vw, 30px);
+}
+
+.final-christmas-page .back-button {
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes sway {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+@keyframes twinkle {
+    from { opacity: .3; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.5); }
+}
+
+@keyframes snowfall {
+    to { transform: translateY(110vh) translateX(35px); }
+}
+
+@keyframes flyAcross {
+    0% {
+        left: -420px;
+        transform: translateY(0);
+    }
+    50% { transform: translateY(-35px); }
+    100% {
+        left: 110%;
+        transform: translateY(0);
+    }
+}
+
+@keyframes santaPop {
+    0% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(100px) scale(.5);
+    }
+    70% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-12px) scale(1.08);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gifFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes gifFloatReverse {
+    0%, 100% { transform: scaleX(-1) translateY(0); }
+    50% { transform: scaleX(-1) translateY(-12px); }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 850px) {
+
+    .letter-layout {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        gap: 25px;
+    }
+
+    .gif-side {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .gif-side img,
+    .gif-side img:nth-child(2) {
+        width: 120px;
+        max-width: 120px;
+    }
+
+    .letter-card {
+        padding: 40px 28px;
+    }
+
+    .letter-page {
+        padding: 35px 16px 55px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .christmas-card {
+        padding: 75px 20px 30px;
+    }
+
+    .santa-container {
+        top: 10%;
+    }
+
+    .santa-container svg {
+        width: 110px;
+    }
+
+    .sleigh {
+        top: 6%;
+        width: 280px;
+        height: 110px;
+    }
+
+    .moon {
+        width: 70px;
+        height: 70px;
+    }
+
+    .letter-body {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .letter-card h3 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     PAGE 1
+========================= -->
+
+<section class="cover" id="cover">
+
+    <div class="content">
+
+        <div class="small-text">
+            to my heart
+        </div>
+
+        <h1>i'd love to figure love out with you :)</h1>
+
+        <p class="subtitle">
+            i love you more than anything
+        </p>
+
+        <button class="envelope-button"
+                onclick="openPage()"
+                aria-label="Open the envelope">
+
+            <div class="envelope">
+                <div class="envelope-back"></div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-front"></div>
+                <div class="envelope-heart"></div>
+            </div>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 2
+     CHRISTMAS GREETING
+========================= -->
+
+<section class="christmas-page" id="christmasPage">
+
+    <div class="moon"></div>
+
+    <div class="stars" id="stars"></div>
+
+    <!-- FLYING SLEIGH -->
+
+    <div class="sleigh">
+
+        <svg viewBox="0 0 390 150"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <g fill="none" stroke="#765b43"
+               stroke-width="3" stroke-linecap="round"
+               stroke-linejoin="round">
+
+                <g transform="translate(5 35)">
+                    <ellipse cx="48" cy="40" rx="29" ry="13"
+                        fill="#b89b7b" stroke="none"/>
+                    <path d="M65 38 L80 20 L88 23" stroke-width="5"/>
+                    <circle cx="91" cy="20" r="9" fill="#d7c1a5" stroke="none"/>
+                    <path d="M89 12 L84 1 M89 12 L98 0 M84 1 L77 5 M98 0 L103 5"/>
+                    <path d="M30 48 L25 69 M49 49 L52 69 M65 46 L72 65 M40 48 L38 68" stroke-width="4"/>
+                    <path d="M20 37 L10 27"/>
+                </g>
+
+                <g transform="translate(105 5) scale(.9)">
+                    <ellipse cx="48" cy="40" rx="29" ry="13" fill="#b89b7b" stroke="none"/>
+                    <path d="M65 38 L80 20 L88 23" stroke-width="5"/>
+                    <circle cx="91" cy="20" r="9" fill="#d7c1a5" stroke="none"/>
+                    <path d="M89 12 L84 1 M89 12 L98 0 M84 1 L77 5 M98 0 L103 5"/>
+                    <path d="M30 48 L25 69 M49 49 L52 69 M65 46 L72 65 M40 48 L38 68" stroke-width="4"/>
+                    <path d="M20 37 L10 27"/>
+                </g>
+
+                <g transform="translate(205 35)">
+                    <ellipse cx="48" cy="40" rx="29" ry="13" fill="#b89b7b" stroke="none"/>
+                    <path d="M65 38 L80 20 L88 23" stroke-width="5"/>
+                    <circle cx="91" cy="20" r="9" fill="#d7c1a5" stroke="none"/>
+                    <path d="M89 12 L84 1 M89 12 L98 0 M84 1 L77 5 M98 0 L103 5"/>
+                    <path d="M30 48 L25 69 M49 49 L52 69 M65 46 L72 65 M40 48 L38 68" stroke-width="4"/>
+                    <path d="M20 37 L10 27"/>
+                </g>
+
+                <path d="M95 55 Q130 5 205 55" stroke-width="2"/>
+                <path d="M190 55 Q225 15 305 70" stroke-width="2"/>
+
+                <path d="M280 80 L300 105 Q315 119 355 105 L365 92" stroke-width="4"/>
+                <path d="M280 80 L370 80 L360 105 L300 105 Z" fill="#987858" stroke="none"/>
+                <path d="M292 108 Q320 135 365 115" stroke-width="4"/>
+
+                <rect x="306" y="54" width="20" height="26" rx="2" fill="#eee2d2" stroke="none"/>
+                <rect x="328" y="42" width="22" height="38" rx="2" fill="#cdb79a" stroke="none"/>
+                <path d="M316 54 V80 M339 42 V80" stroke-width="2"/>
+
+            </g>
+        </svg>
+
+    </div>
+
+
+    <!-- SANTA -->
+
+    <div class="santa-container">
+
+        <svg viewBox="0 0 150 135"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M28 130 Q22 83 75 83 Q128 83 122 130 Z"
+                  fill="#b08f6d"/>
+
+            <circle cx="75" cy="65" r="37" fill="#f2d8ca"/>
+
+            <path d="M39 66 Q22 86 44 112 Q58 130 75 119 Q94 132 110 110 Q130 85 111 65 Q102 95 75 95 Q48 95 39 66"
+                  fill="white"/>
+
+            <path d="M39 45 Q39 2 92 12 Q111 18 115 51 L39 51 Z"
+                  fill="#92714f"/>
+
+            <path d="M36 47 Q74 57 116 47"
+                  stroke="white" stroke-width="12" stroke-linecap="round"/>
+
+            <circle cx="107" cy="15" r="12" fill="white"/>
+
+            <path d="M59 64 Q65 57 70 64 M82 64 Q88 57 94 64"
+                  stroke="#6b5542" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+            <ellipse cx="76" cy="75" rx="6" ry="5" fill="#c58d78"/>
+
+            <path d="M75 82 Q61 70 54 82 Q63 99 75 88 Q87 99 97 82 Q88 70 75 82"
+                  fill="white"/>
+
+            <ellipse cx="48" cy="76" rx="8" ry="4" fill="#d9aa98" opacity=".55"/>
+            <ellipse cx="103" cy="76" rx="8" ry="4" fill="#d9aa98" opacity=".55"/>
+
+        </svg>
+
+    </div>
+
+
+    <!-- GREETING CARD -->
+
+    <div class="christmas-card">
+
+        <h2 class="card-heading">
+            merry christmas, my love!
+        </h2>
+
+        <p class="card-message">
+            i hope you like what i got you,<br>
+            i love you more than anything.
+        </p>
+
+        <div class="card-divider"></div>
+
+        <p class="card-message">
+            with all the love in the world,
+        </p>
+
+        <p class="signature">hans</p>
+
+        <div class="signature-heart">&#9829;</div>
+
+        <button class="next-button" onclick="openLetter()">
+            read my letter
+        </button>
+
+    </div>
+
+    <div class="snow-ground"></div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 3
+     YOUR LOVE LETTER
+========================= -->
+
+<section class="letter-page" id="letterPage">
+
+    <header class="letter-heading">
+
+        <h2>To my Heart,</h2>
+
+    </header>
+
+
+    <div class="letter-layout">
+
+        <!-- LEFT CHRISTMAS GIFS -->
+
+        <div class="gif-side">
+
+            <img
+                src="https://media1.tenor.com/m/jScVAxLLS6EAAAAd/merry-christmas-merry-xmas.gif"
+                alt="Santa and a Christmas reindeer">
+
+            <img
+                src="https://media1.tenor.com/m/jScVAxLLS6EAAAAd/merry-christmas-merry-xmas.gif"
+                alt="Christmas reindeer and Santa">
+
+        </div>
+
+
+        <!-- MAIN LETTER -->
+
+        <article class="letter-card">
+
+            <div class="letter-body">
+
+                <p>
+                    Merry Christmas! hehehe
+                </p>
+
+                <p>
+                    To begin, I want to tell you just how much you've changed my perspective on love and how you've opened my eyes to a more positive outlook on building a future with someone. I've never been treated the way you treat me, Kristal, and I honestly don't know how I got so lucky. All I know is that I thank God every day for giving me someone like you.
+                </p>
+
+                <p>
+                    Although we do fight often (or maybe more than often sometimes, lol), every obstacle we face only gives me another reason to love you even deeper. Every part of you deserves to be loved, and I hope you never forget that. You are worth every ounce of love I could ever give. I'd choose to face every hardship life throws at me with you by my side over having to face even the simplest things without you.
+                </p>
+
+                <p>
+                    I mean it when I say that you mean more than the world to me. You are my entire universe, with neither a center nor an edge. My love for you is endless, and I don't think there will ever be a point where we could find its end. You make loving feel so effortless. It's as natural as breathing, with my heart finding more room for you with every breath I take.
+                </p>
+
+                <p>
+                    This Christmas, I want you to feel extra loved, even more than you already are. I love you so much that my heart could burst. Okay, baby, fun fact! The human heart has around 40,000 nerve cells that communicate with the brain, contributing to the sensations we feel when our hearts race. I think every single one of mine gets activated whenever you're around. Actually, maybe even 40,001, because apparently, my love for you doesn't know how to stay within limits. It's always out of bounds.
+                </p>
+
+                <p>
+                    I was chatting with you while making this, and I couldn't help but notice how my heart kept overflowing with joy every time you called me your Hannah. I hope it stays that way for as long as life allows. I want to keep being yours, and I want to keep choosing you through every season of our lives.
+                </p>
+
+                <p>
+                    You're the greatest gift I could ever ask for. Thank you for making love feel like something so beautiful, something I can look forward to every day. I hope this Christmas reminds you of just how cherished you are, not only today but every day that follows.
+                </p>
+
+            </div>
+
+            <div class="letter-signoff">
+                i love you more than anything,<br>
+                my heart
+            </div>
+
+            <div class="letter-bottom">
+            </div>
+
+        </article>
+
+
+        <!-- RIGHT CHRISTMAS GIFS -->
+
+        <div class="gif-side right">
+
+            <img
+                src="https://media1.tenor.com/m/jScVAxLLS6EAAAAd/merry-christmas-merry-xmas.gif"
+                alt="Santa and a Christmas reindeer">
+
+            <img
+                src="https://media1.tenor.com/m/jScVAxLLS6EAAAAd/merry-christmas-merry-xmas.gif"
+                alt="Christmas reindeer and Santa">
+
+        </div>
+
+    </div>
+
+    <button class="next-button" onclick="openVideo()">
+        next page →
+    </button>
+
+    <button class="back-button" onclick="backToChristmas()">
+        back to christmas page
+    </button>
+
+</section>
+
+
+<!-- =========================
+     PAGE 4 - VIDEO
+========================= -->
+
+<section class="video-page" id="videoPage">
+
+    <h2 class="video-heading">
+        why we left early for family day hehe
+    </h2>
+
+    <p class="video-subtitle">
+        12 - 13 - 2026
+    </p>
+
+    <div class="video-container">
+        <video controls playsinline preload="metadata">
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support this video.
+        </video>
+    </div>
+
+    <p class="video-message">
+        i hope this makes you smile, my love!
+    </p>
+
+    <button class="video-back" onclick="backToLetter()">
+        ← back to my letter
+    </button>
+
+    <button class="next-button" onclick="openFinalChristmas()">
+        one more thing →
+    </button>
+
+</section>
+
+
+<!-- =========================
+     PAGE 5 - FINAL CHRISTMAS GREETING
+========================= -->
+
+<section class="final-christmas-page" id="finalChristmasPage">
+
+    <div class="final-christmas-content">
+
+        <h2 class="final-christmas-heading">
+            merry christmas, my love!
+        </h2>
+
+        <img
+            class="final-christmas-gif"
+            src="https://i.pinimg.com/originals/a2/23/78/a223782d612ff479d39e89fdb139d708.gif"
+            alt="Christmas greeting animation"
+        >
+
+        <p class="final-christmas-caption">
+            i love you more than anything ♡
+        </p>
+
+    </div>
+
+    <button class="back-button" onclick="backToVideo()">
+        ← back to the video
+    </button>
+
+</section>
+
+
+<script>
+
+/* =========================
+   FLOWERS
+========================= */
+
+const cover = document.getElementById("cover");
+
+function createFlower(x, y, size, opacity, delay, speed) {
+
+    const flower = document.createElement("div");
+
+    flower.className = "flower";
+
+    flower.style.left = x + "%";
+    flower.style.top = y + "%";
+
+    flower.style.setProperty("--size", size + "px");
+    flower.style.setProperty("--opacity", opacity);
+    flower.style.setProperty("--delay", delay + "s");
+    flower.style.setProperty("--speed", speed + "s");
+
+    for (let i = 0; i < 6; i++) {
+
+        const petal = document.createElement("div");
+        petal.className = "petal";
+
+        flower.appendChild(petal);
+
+    }
+
+    const center = document.createElement("div");
+    center.className = "center";
+
+    flower.appendChild(center);
+
+    cover.appendChild(flower);
+
+}
+
+const flowers = [
+    [5, 10, 100, .65, 0, 7],
+    [83, 8, 125, .55, 1, 8],
+    [12, 72, 140, .6, 2, 9],
+    [89, 76, 110, .65, .5, 7],
+    [29, 16, 65, .45, 1.5, 8],
+    [72, 82, 80, .5, 2.5, 9],
+    [48, 5, 55, .4, 1, 7],
+    [96, 42, 70, .4, 3, 8],
+    [2, 44, 75, .45, 2, 9],
+    [65, 18, 45, .4, .5, 7],
+    [36, 88, 90, .5, 2, 8],
+    [78, 52, 60, .4, 1, 9]
+];
+
+flowers.forEach(f => createFlower(...f));
+
+
+/* =========================
+   CHRISTMAS STARS
+========================= */
+
+const christmasPage =
+    document.getElementById("christmasPage");
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 85 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+
+/* =========================
+   FALLING SNOW
+========================= */
+
+for (let i = 0; i < 65; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.style.left = Math.random() * 100 + "%";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    snow.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    snow.style.opacity =
+        .3 + Math.random() * .7;
+
+    snow.style.width =
+        (3 + Math.random() * 5) + "px";
+
+    snow.style.height = snow.style.width;
+
+    christmasPage.appendChild(snow);
+
+}
+
+
+/* =========================
+   PAGE NAVIGATION
+========================= */
+
+let opened = false;
+
+function openPage() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.querySelector(".envelope-flap")
+        .style.transform = "rotateX(180deg)";
+
+    document.querySelector(".envelope-heart")
+        .style.opacity = "0";
+
+    setTimeout(() => {
+
+        cover.style.display = "none";
+
+        christmasPage.style.display = "flex";
+
+    }, 800);
+
+}
+
+
+// GO TO THE LETTER
+
+function openLetter() {
+
+    christmasPage.style.display = "none";
+
+    const letterPage =
+        document.getElementById("letterPage");
+
+    letterPage.style.display = "block";
+
+    letterPage.scrollTop = 0;
+
+}
+
+
+// GO BACK TO CHRISTMAS PAGE
+
+function backToChristmas() {
+
+    document.getElementById("letterPage")
+        .style.display = "none";
+
+    christmasPage.style.display = "flex";
+
+}
+
+
+// GO TO VIDEO PAGE
+
+function openVideo() {
+
+    document.getElementById("letterPage")
+        .style.display = "none";
+
+    const videoPage =
+        document.getElementById("videoPage");
+
+    videoPage.style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// GO BACK TO LETTER
+
+function backToLetter() {
+
+    const videoPage =
+        document.getElementById("videoPage");
+
+    videoPage.style.display = "none";
+
+    const letterPage =
+        document.getElementById("letterPage");
+
+    letterPage.style.display = "block";
+
+    letterPage.scrollTop = 0;
+
+    // Pause the video when leaving its page
+    const video = videoPage.querySelector("video");
+    video.pause();
+
+}
+
+
+// GO TO THE FINAL CHRISTMAS PAGE
+
+function openFinalChristmas() {
+
+    document.getElementById("videoPage").style.display = "none";
+
+    document.getElementById("finalChristmasPage").style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// RETURN TO THE VIDEO PAGE
+
+function backToVideo() {
+
+    document.getElementById("finalChristmasPage").style.display = "none";
+
+    document.getElementById("videoPage").style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
